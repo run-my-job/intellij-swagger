@@ -7,11 +7,7 @@
 
 name: Build Plugin
 
-on:
-  push:
-    branches: ["master"]
-  pull_request:
-    branches: ["master"]
+on: push
 
 permissions:
   contents: read
@@ -19,7 +15,7 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -36,8 +32,8 @@ jobs:
       # From here: https://github.com/jlumbroso/free-disk-space
       - name: Free disk space
         run: |
-             sudo rm -rf /usr/local/lib/android || true
-             sudo rm -rf "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          sudo rm -rf /usr/local/lib/android || true
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY/CodeQL" || true
 
       - name: Assemble plugin
         run: ./gradlew assemble
